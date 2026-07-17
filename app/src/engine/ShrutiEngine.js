@@ -67,6 +67,17 @@ export class ShrutiEngine {
   }
 
   /**
+   * Converts a given Hz to a Y pixel coordinate on the canvas (logarithmic)
+   * @param {number} hz - The frequency in Hz
+   * @param {number} heightPixels - Canvas height
+   */
+  hzToScreenY(hz, heightPixels) {
+    if (!hz || hz <= 0 || this.baseHz <= 0) return heightPixels; // Silence maps to bottom
+    const cents = 1200 * Math.log2(hz / this.baseHz);
+    return heightPixels - (cents / 1200) * heightPixels;
+  }
+
+  /**
    * Snaps a raw input frequency to the nearest Shruti.
    */
   snapToNearestShruti(inputHz) {
